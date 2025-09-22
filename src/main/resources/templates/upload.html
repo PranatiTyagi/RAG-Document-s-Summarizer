@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>RAG Document Summarizer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .drop-zone { border: 2px dashed #ccc; padding: 40px; text-align: center; margin: 20px 0; }
+        .drop-zone.dragover { border-color: #007bff; }
+        input[type="file"] { display: none; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>RAG Document Summarizer</h1>
+    <p>Upload one or more documents (PDF or text) to generate an overall summary.</p>
+    
+    <form action="/summarize" method="post" enctype="multipart/form-data">
+        <div class="drop-zone" id="dropZone">
+            Drag and drop files here or <label for="files" style="color: #007bff; cursor: pointer;">browse</label>
+            <input type="file" id="files" name="files" multiple required>
+        </div>
+        <button type="submit">Summarize Documents</button>
+    </form>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('files');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            fileInput.files = e.dataTransfer.files;
+            updateDropZoneText();
+        });
+        fileInput.addEventListener('change', updateDropZoneText);
+
+        function updateDropZoneText() {
+            const files = fileInput.files;
+            if (files.length > 0) {
+                dropZone.innerHTML = `${files.length} file(s) selected`;
+            } else {
+                dropZone.innerHTML = 'Drag and drop files here or <label for="files" style="color: #007bff; cursor: pointer;">browse</label><input type="file" id="files" name="files" multiple required>';
+            }
+        }
+    </script>
+</body>
+</html>

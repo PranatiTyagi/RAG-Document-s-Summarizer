@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Summary Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .summary { border: 1px solid #ccc; padding: 20px; background: #f9f9f9; }
+        .error { color: red; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Document Summary</h1>
+    
+    <div th:if="${summary}" class="summary">
+        <h2>Overall Summary</h2>
+        <p th:text="${summary}"></p>
+    </div>
+    
+    <div th:if="${error}" class="error">
+        <p th:text="${error}"></p>
+    </div>
+    
+    <br>
+    <button onclick="window.location.href='/'">Upload More Documents</button>
+</body>
+</html>
