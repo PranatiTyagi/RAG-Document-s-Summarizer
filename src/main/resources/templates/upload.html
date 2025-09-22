@@ -15,9 +15,9 @@
     <h1>RAG Document Summarizer</h1>
     <p>Upload one or more documents (PDF or text) to generate an overall summary.</p>
     
-    <form action="/summarize" method="post" enctype="multipart/form-data">
+    <form th:action="@{/summarize}" method="post" enctype="multipart/form-data">
         <div class="drop-zone" id="dropZone">
-            Drag and drop files here or <label for="files" style="color: #007bff; cursor: pointer;">browse</label>
+            <span id="dropZoneText">Drag and drop files here or <label for="files" style="color: #007bff; cursor: pointer;">browse</label></span>
             <input type="file" id="files" name="files" multiple required>
         </div>
         <button type="submit">Summarize Documents</button>
@@ -43,10 +43,11 @@
 
         function updateDropZoneText() {
             const files = fileInput.files;
+            const textSpan = document.getElementById('dropZoneText');
             if (files.length > 0) {
-                dropZone.innerHTML = `${files.length} file(s) selected`;
+                textSpan.innerHTML = `${files.length} file(s) selected <label for="files" style="color: #007bff; cursor: pointer;">(change)</label>`;
             } else {
-                dropZone.innerHTML = 'Drag and drop files here or <label for="files" style="color: #007bff; cursor: pointer;">browse</label><input type="file" id="files" name="files" multiple required>';
+                textSpan.innerHTML = 'Drag and drop files here or <label for="files" style="color: #007bff; cursor: pointer;">browse</label>';
             }
         }
     </script>

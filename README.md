@@ -7,8 +7,8 @@ A simple web application that uses Retrieval-Augmented Generation (RAG) to summa
 - Upload multiple documents (PDF or text files)
 - Automatic text extraction and chunking
 - Vectorization using OpenAI embeddings
-- FAISS for efficient similarity search
-- Overall summary generation using GPT
+- In-memory vector storage for similarity search
+- Overall summary generation using GPT-3.5-turbo
 
 ## Prerequisites
 
@@ -47,18 +47,11 @@ A simple web application that uses Retrieval-Augmented Generation (RAG) to summa
 
 - **Backend**: Spring Boot with LangChain4j for RAG implementation.
 - **Frontend**: Thymeleaf templates with basic HTML/CSS/JS.
-- **Vector Store**: FAISS for embedding storage and retrieval.
+- **Vector Store**: In-memory embedding store for similarity search.
 - **LLM**: OpenAI GPT-3.5-turbo for summary generation.
-
-## Limitations
-
-- Requires OpenAI API access and credits.
-- Currently supports PDF and plain text files.
-- Summaries are generated in-memory; no persistence.
 
 ## Future Improvements
 
 - Support for more file formats (DOCX, etc.)
 - Persistent vector storage
-- User authentication
 - Customizable summary parameters
